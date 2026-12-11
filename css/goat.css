@@ -1,0 +1,429 @@
+/* ==========================================
+   SCOUTPRO - GOAT DEBATE DESIGN
+========================================== */
+
+.goat-heading {
+    text-align: center;
+    padding: 35px 15px;
+}
+
+.goat-heading > span {
+    color: #eab308;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 3px;
+}
+
+.goat-heading h1 {
+    font-size: clamp(28px, 5vw, 48px);
+    color: #f0f7f3;
+    margin: 15px 0;
+}
+
+.goat-heading p {
+    color: #8ba497;
+}
+
+.goat-description {
+    color: #8ba497;
+    line-height: 1.7;
+    margin: 15px 0;
+    font-size: 14px;
+}
+
+
+/* ==========================================
+   HERO PLAYER CARDS
+========================================== */
+
+.goat-hero {
+    display: grid;
+    grid-template-columns: 1fr 70px 1fr;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+.goat-player {
+    border-radius: 16px;
+    overflow: hidden;
+    text-align: center;
+}
+
+.goat-player.messi {
+    background: linear-gradient(
+        145deg, #10284c, #101a15
+    );
+    border: 1px solid #60a5fa;
+}
+
+.goat-player.ronaldo {
+    background: linear-gradient(
+        145deg, #4c1515, #101a15
+    );
+    border: 1px solid #f87171;
+}
+
+.goat-player-image {
+    height: 300px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.goat-player-image span {
+    font-size: 70px;
+    font-weight: bold;
+    opacity: 0.25;
+}
+
+.goat-player-image img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.goat-player-details {
+    padding: 25px 15px;
+}
+
+.goat-player-details > span {
+    color: #eab308;
+    font-size: 12px;
+    letter-spacing: 2px;
+}
+
+.goat-player-details h2 {
+    color: #ffffff;
+    font-size: 25px;
+    margin: 12px 0;
+}
+
+.goat-player-details p {
+    color: #a4b9ad;
+}
+
+.goat-player-details strong {
+    display: block;
+    font-size: 35px;
+    margin-top: 15px;
+    color: #eab308;
+}
+
+.goat-versus {
+    font-size: 30px;
+    font-weight: bold;
+    color: #eab308;
+    text-align: center;
+}
+
+
+/* ==========================================
+   CAREER ACHIEVEMENTS
+========================================== */
+
+.goat-trophy-row {
+    display: grid;
+    grid-template-columns: 1fr 2fr 1fr;
+    align-items: center;
+    text-align: center;
+    padding: 20px 10px;
+    border-bottom: 1px solid #24382d;
+}
+
+.goat-trophy-row strong {
+    font-size: 28px;
+}
+
+.goat-trophy-row span {
+    color: #f0f7f3;
+}
+
+.goat-blue {
+    color: #60a5fa;
+}
+
+.goat-red {
+    color: #f87171;
+}
+
+
+/* ==========================================
+   RADAR AND ATTRIBUTE COMPARISON
+========================================== */
+
+.goat-radar {
+    width: 100%;
+    max-width: 650px;
+    height: 400px;
+    margin: 20px auto;
+}
+
+.goat-attribute-row {
+    display: grid;
+    grid-template-columns:
+        35px 1fr 85px 1fr 35px;
+    align-items: center;
+    gap: 10px;
+    margin: 20px 0;
+}
+
+.goat-attribute-row span {
+    text-align: center;
+    font-size: 13px;
+    color: #a4b9ad;
+}
+
+.goat-attribute-track,
+.goat-score-track {
+    background: #24382d;
+    height: 14px;
+    border-radius: 5px;
+    overflow: hidden;
+}
+
+.goat-blue-bar {
+    height: 100%;
+    background: #60a5fa;
+    transition: width 0.5s ease;
+}
+
+.goat-red-bar {
+    height: 100%;
+    background: #f87171;
+    transition: width 0.5s ease;
+}
+
+
+/* ==========================================
+   WEIGHTED GOAT CRITERIA
+========================================== */
+
+.goat-weight {
+    margin: 20px 0;
+}
+
+.goat-weight label {
+    display: flex;
+    justify-content: space-between;
+    color: #f0f7f3;
+    margin-bottom: 12px;
+}
+
+.goat-weight label strong {
+    color: #eab308;
+}
+
+.goat-weight input {
+    width: 100%;
+    accent-color: #eab308;
+    cursor: pointer;
+}
+
+
+/* ==========================================
+   GOAT RANKING
+========================================== */
+
+.goat-ranking-result {
+    margin-top: 30px;
+}
+
+.goat-ranking-row {
+    margin: 20px 0;
+    animation: goatAppear 0.5s ease;
+}
+
+.goat-ranking-label {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+.goat-score-track {
+    height: 24px;
+}
+
+.goat-winner {
+    background: linear-gradient(
+        145deg, #332a12, #101a15
+    );
+    border: 1px solid #eab308;
+    border-radius: 12px;
+    padding: 30px 15px;
+    text-align: center;
+    margin-top: 25px;
+    animation: goatAppear 0.6s ease;
+}
+
+.goat-winner span {
+    color: #eab308;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.goat-winner h2 {
+    color: #ffffff;
+    font-size: 32px;
+    margin: 15px 0;
+}
+
+.goat-winner p {
+    color: #a4b9ad;
+}
+
+@keyframes goatAppear {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* ==========================================
+   FAN VOTING
+========================================== */
+
+.goat-vote-buttons {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    margin: 20px 0;
+}
+
+.goat-messi-button,
+.goat-ronaldo-button {
+    padding: 15px;
+    border: none;
+    border-radius: 8px;
+    color: #ffffff;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.goat-messi-button {
+    background: #2563eb;
+}
+
+.goat-ronaldo-button {
+    background: #b91c1c;
+}
+
+.goat-messi-button:hover,
+.goat-ronaldo-button:hover {
+    transform: translateY(-3px);
+    filter: brightness(1.15);
+}
+
+.goat-vote-label {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    margin: 20px 0 10px;
+}
+
+.goat-vote-track {
+    display: flex;
+    height: 30px;
+    background: #24382d;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+
+/* ==========================================
+   HASHING INFORMATION
+========================================== */
+
+.goat-hash-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.goat-hash-card {
+    background: #101a15;
+    border: 1px solid #304638;
+    border-radius: 10px;
+    padding: 20px;
+}
+
+.goat-hash-card h4 {
+    color: #eab308;
+    margin-bottom: 15px;
+}
+
+.goat-hash-card p {
+    color: #a4b9ad;
+    margin: 10px 0;
+}
+
+
+/* ==========================================
+   RESPONSIVE DESIGN
+========================================== */
+
+@media (max-width: 700px) {
+
+    .goat-hero {
+        grid-template-columns: 1fr 30px 1fr;
+        gap: 5px;
+    }
+
+    .goat-player-image {
+        height: 180px;
+    }
+
+    .goat-player-image span {
+        font-size: 35px;
+    }
+
+    .goat-player-details h2 {
+        font-size: 17px;
+    }
+
+    .goat-versus {
+        font-size: 18px;
+    }
+
+    .goat-radar {
+        height: 300px;
+    }
+
+    .goat-attribute-row {
+        grid-template-columns:
+            25px 1fr 65px 1fr 25px;
+        gap: 5px;
+    }
+
+    .goat-hash-grid {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .goat-ranking-row,
+    .goat-winner {
+        animation: none;
+    }
+
+    .goat-blue-bar,
+    .goat-red-bar {
+        transition: none;
+    }
+
+}

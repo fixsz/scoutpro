@@ -1,0 +1,488 @@
+/* ==========================================
+   SCOUTPRO - MULTIPLE HASH INDEXES DESIGN
+========================================== */
+
+#multiHashLab {
+    margin-top: 45px;
+}
+
+.multi-hash-heading {
+    margin-bottom: 25px;
+}
+
+.multi-hash-heading > span {
+    color: #4ade80;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.multi-hash-heading h2 {
+    color: #f0f7f3;
+    font-size: 28px;
+    margin: 10px 0;
+}
+
+.multi-hash-heading p,
+.multi-hash-description {
+    color: #8ba497;
+    line-height: 1.7;
+    font-size: 14px;
+    margin: 12px 0;
+}
+
+
+/* ==========================================
+   SEARCH CONTROLS
+========================================== */
+
+.multi-hash-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 15px;
+}
+
+.multi-hash-controls > div {
+    flex: 1;
+    min-width: 150px;
+}
+
+.multi-hash-controls label {
+    display: block;
+    color: #8ba497;
+    font-size: 13px;
+    margin-bottom: 8px;
+}
+
+.multi-hash-controls input,
+.multi-hash-controls select {
+    width: 100%;
+    background: #101a15;
+    color: #f0f7f3;
+    border: 1px solid #304638;
+    padding: 12px;
+    border-radius: 8px;
+    box-sizing: border-box;
+}
+
+.multi-hash-examples {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 20px;
+    color: #8ba497;
+    font-size: 13px;
+}
+
+#multiHashSearchButton:disabled {
+    opacity: 0.5;
+    cursor: wait;
+}
+
+
+/* ==========================================
+   STATISTICS
+========================================== */
+
+.multi-hash-stats {
+    display: grid;
+    grid-template-columns:
+        repeat(auto-fit, minmax(150px, 1fr));
+    gap: 15px;
+    margin: 20px 0;
+}
+
+.multi-hash-stat {
+    background: #121e18;
+    border: 1px solid #24382d;
+    border-radius: 12px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.multi-hash-stat span {
+    color: #8ba497;
+    font-size: 13px;
+}
+
+.multi-hash-stat strong {
+    color: #4ade80;
+    font-size: 28px;
+}
+
+
+/* ==========================================
+   HASH FORMULA
+========================================== */
+
+.multi-hash-formula {
+    background: #101a15;
+    border: 1px solid #304638;
+    color: #4ade80;
+    padding: 20px;
+    border-radius: 8px;
+    font-family: monospace;
+    font-size: 14px;
+    line-height: 1.8;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    margin-top: 15px;
+}
+
+
+/* ==========================================
+   HASH TABLE
+========================================== */
+
+.multi-hash-table {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.multi-hash-row {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    background: #101a15;
+    border: 1px solid #24382d;
+    padding: 12px;
+    border-radius: 10px;
+    overflow-x: auto;
+    transition: 0.3s;
+}
+
+.multi-hash-index {
+    background: #173c27;
+    border: 1px solid #286340;
+    color: #4ade80;
+    border-radius: 8px;
+    min-width: 60px;
+    height: 65px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.multi-hash-index small {
+    font-size: 11px;
+}
+
+.multi-hash-index strong {
+    font-size: 22px;
+}
+
+.multi-hash-chain {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: max-content;
+}
+
+.multi-hash-node {
+    min-width: 145px;
+    background: #17251d;
+    border: 2px solid #304638;
+    border-radius: 8px;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    transition: 0.3s;
+}
+
+.multi-hash-node strong {
+    color: #f0f7f3;
+    font-size: 13px;
+}
+
+.multi-hash-node small {
+    color: #4ade80;
+    font-size: 12px;
+}
+
+.multi-hash-node span {
+    color: #8ba497;
+    font-size: 11px;
+}
+
+.multi-hash-arrow {
+    color: #4ade80;
+    font-size: 22px;
+    flex-shrink: 0;
+}
+
+.multi-hash-empty {
+    color: #8ba497;
+    font-family: monospace;
+    font-size: 13px;
+}
+
+.multi-hash-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    color: #a4b9ad;
+    font-size: 13px;
+    margin: 15px 0;
+}
+
+
+/* ==========================================
+   ANIMATION STATES
+========================================== */
+
+.mh-active-bucket {
+    border: 2px solid #60a5fa;
+    background: #142333;
+}
+
+.multi-hash-node.mh-checking {
+    background: #493914;
+    border: 2px dashed #eab308;
+    animation: multiHashPulse 0.6s ease;
+}
+
+.multi-hash-node.mh-found {
+    background: #166534;
+    border: 2px solid #86efac;
+}
+
+.multi-hash-node.mh-found strong::before {
+    content: "✓ ";
+}
+
+.multi-hash-node.mh-visited {
+    border: 2px dashed #94a3b8;
+    opacity: 0.65;
+}
+
+@keyframes multiHashPulse {
+    0% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.06);
+    }
+
+    100% {
+        transform: scale(1);
+    }
+}
+
+
+/* ==========================================
+   OPERATION LOG
+========================================== */
+
+.multi-hash-log {
+    background: #090f0d;
+    border: 1px solid #304638;
+    color: #a4b9ad;
+    padding: 20px;
+    border-radius: 8px;
+    font-family: monospace;
+    font-size: 13px;
+    line-height: 1.8;
+    white-space: pre-wrap;
+    max-height: 300px;
+    overflow-y: auto;
+    margin-top: 15px;
+}
+
+
+/* ==========================================
+   SEARCH RESULTS
+========================================== */
+
+.multi-hash-result-summary {
+    background: #10271e;
+    border: 1px solid #286340;
+    border-radius: 10px;
+    padding: 20px;
+    margin: 20px 0;
+    text-align: center;
+}
+
+.multi-hash-result-summary h2 {
+    color: #4ade80;
+    font-size: 28px;
+    margin-bottom: 10px;
+}
+
+.multi-hash-result-summary p {
+    color: #a4b9ad;
+    line-height: 1.7;
+}
+
+.multi-hash-result-grid {
+    display: grid;
+    grid-template-columns:
+        repeat(auto-fill, minmax(180px, 1fr));
+    gap: 15px;
+}
+
+.multi-hash-player-card {
+    background: #101a15;
+    border: 1px solid #304638;
+    border-radius: 12px;
+    padding: 15px;
+    text-align: center;
+    transition: 0.3s;
+}
+
+.multi-hash-player-card:hover {
+    transform: translateY(-4px);
+    border-color: #4ade80;
+}
+
+.multi-hash-player-photo {
+    height: 130px;
+    position: relative;
+    overflow: hidden;
+    background: #173c27;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 15px;
+}
+
+.multi-hash-player-photo span {
+    color: #4ade80;
+    font-size: 50px;
+    font-weight: bold;
+}
+
+.multi-hash-player-photo img {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    inset: 0;
+}
+
+.multi-hash-rating {
+    color: #4ade80;
+    font-size: 22px;
+}
+
+.multi-hash-player-card h3 {
+    color: #f0f7f3;
+    font-size: 16px;
+    margin: 10px 0;
+}
+
+.multi-hash-player-card p {
+    color: #8ba497;
+    font-size: 13px;
+    margin: 7px 0;
+}
+
+.multi-hash-player-card button {
+    margin-top: 12px;
+}
+
+.multi-hash-not-found {
+    background: #392e12;
+    color: #fde68a;
+    border: 1px solid #786022;
+    border-radius: 8px;
+    padding: 20px;
+    margin-top: 15px;
+}
+
+
+/* ==========================================
+   PERFORMANCE COMPARISON
+========================================== */
+
+.multi-hash-performance {
+    margin-top: 20px;
+}
+
+.multi-hash-performance-label {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    color: #a4b9ad;
+    margin: 20px 0 10px;
+}
+
+.multi-hash-track {
+    height: 22px;
+    background: #24382d;
+    border-radius: 6px;
+    overflow: hidden;
+}
+
+.multi-hash-linear {
+    height: 100%;
+    background: #eab308;
+    border-radius: 6px;
+    animation: multiHashGrow 1s ease;
+}
+
+.multi-hash-fast {
+    height: 100%;
+    background: #4ade80;
+    border-radius: 6px;
+    animation: multiHashGrow 1s ease;
+}
+
+@keyframes multiHashGrow {
+    from {
+        width: 0;
+    }
+}
+
+
+/* ==========================================
+   RESPONSIVE DESIGN
+========================================== */
+
+@media (max-width: 700px) {
+
+    .multi-hash-controls {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .multi-hash-stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .multi-hash-stat {
+        padding: 15px;
+    }
+
+    .multi-hash-stat strong {
+        font-size: 22px;
+    }
+
+    .multi-hash-row {
+        padding: 8px;
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .multi-hash-node,
+    .multi-hash-linear,
+    .multi-hash-fast,
+    .multi-hash-player-card {
+        animation: none;
+        transition: none;
+    }
+
+}

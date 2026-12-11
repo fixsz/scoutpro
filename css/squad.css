@@ -1,0 +1,725 @@
+
+/* ========================================
+   ADVANCED TACTICAL SQUAD BUILDER
+======================================== */
+
+.tactical-stats {
+
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+    margin: 25px 0;
+
+}
+
+.tactical-stat {
+
+    background: linear-gradient(
+        135deg,
+        #172a20,
+        #0d1912
+    );
+
+    border: 1px solid #294737;
+    border-radius: 12px;
+    padding: 20px;
+
+}
+
+.tactical-stat small {
+
+    color: #8ba497;
+    font-size: 10px;
+    letter-spacing: 1px;
+
+}
+
+.tactical-stat h2 {
+
+    color: #4ade80;
+    font-size: 30px;
+    margin-top: 10px;
+
+}
+
+.tactical-toolbar {
+
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 25px;
+
+}
+
+.tactical-toolbar select {
+
+    flex: 1;
+    min-width: 180px;
+
+}
+
+.tactical-layout {
+
+    display: grid;
+    grid-template-columns: minmax(0, 1.6fr) minmax(240px, 1fr);
+    gap: 20px;
+    align-items: start;
+
+}
+
+
+/* ========================================
+   FOOTBALL PITCH
+======================================== */
+
+.tactical-pitch {
+
+    position: relative;
+
+    height: 720px;
+
+    border: 8px solid #142b1d;
+
+    border-radius: 15px;
+
+    overflow: hidden;
+
+    background: repeating-linear-gradient(
+
+        0deg,
+
+        #185634 0px,
+
+        #185634 70px,
+
+        #144b2d 70px,
+
+        #144b2d 140px
+
+    );
+
+    box-shadow: inset 0 0 70px #00000050;
+
+}
+
+.pitch-boundary {
+
+    position: absolute;
+    inset: 12px;
+    border: 2px solid #ffffff65;
+    pointer-events: none;
+
+}
+
+.pitch-halfway {
+
+    position: absolute;
+    top: 50%;
+    left: 12px;
+    right: 12px;
+    border-top: 2px solid #ffffff65;
+
+}
+
+.pitch-circle {
+
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 125px;
+    height: 125px;
+    transform: translate(-50%, -50%);
+    border: 2px solid #ffffff65;
+    border-radius: 50%;
+
+}
+
+.pitch-centre-dot {
+
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 7px;
+    height: 7px;
+    background: #ffffff90;
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+
+}
+
+.pitch-penalty {
+
+    position: absolute;
+    left: 25%;
+    width: 50%;
+    height: 100px;
+    border: 2px solid #ffffff65;
+
+}
+
+.pitch-penalty.top {
+
+    top: 12px;
+
+}
+
+.pitch-penalty.bottom {
+
+    bottom: 12px;
+
+}
+
+.pitch-goal {
+
+    position: absolute;
+    left: 38%;
+    width: 24%;
+    height: 38px;
+    border: 2px solid #ffffff65;
+
+}
+
+.pitch-goal.top {
+
+    top: 12px;
+
+}
+
+.pitch-goal.bottom {
+
+    bottom: 12px;
+
+}
+
+
+/* ========================================
+   PLAYER POSITION CARDS
+======================================== */
+
+.tactical-slot {
+
+    position: absolute;
+
+    transform: translate(-50%, -50%);
+
+    width: 95px;
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    gap: 3px;
+
+    border: none;
+
+    background: transparent;
+
+    cursor: pointer;
+
+    z-index: 5;
+
+    animation: tacticalAppear 0.5s both;
+
+}
+
+@keyframes tacticalAppear {
+
+    from {
+
+        opacity: 0;
+
+        transform: translate(-50%, -30%) scale(0.7);
+
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform: translate(-50%, -50%) scale(1);
+
+    }
+
+}
+
+.tactical-avatar {
+
+    position: relative;
+
+    width: 65px;
+
+    height: 65px;
+
+    border-radius: 50%;
+
+    border: 2px solid #4ade80;
+
+    background: #0b2116;
+
+    box-shadow: 0 0 18px #4ade8035;
+
+    transition: 0.25s;
+
+}
+
+.tactical-avatar img {
+
+    position: absolute;
+
+    inset: 0;
+
+    width: 100%;
+
+    height: 100%;
+
+    border-radius: 50%;
+
+    object-fit: cover;
+
+    object-position: top;
+
+}
+
+.tactical-initial {
+
+    position: absolute;
+
+    top: 50%;
+
+    left: 50%;
+
+    transform: translate(-50%, -50%);
+
+    font-size: 24px;
+
+    color: #4ade80;
+
+    font-weight: bold;
+
+}
+
+.tactical-slot:hover .tactical-avatar {
+
+    transform: scale(1.12);
+
+    box-shadow: 0 0 25px #4ade8090;
+
+}
+
+.tactical-ovr {
+
+    position: absolute;
+
+    right: -8px;
+
+    top: -6px;
+
+    background: #4ade80;
+
+    color: #062313;
+
+    font-weight: bold;
+
+    font-size: 12px;
+
+    padding: 4px 7px;
+
+    border-radius: 6px;
+
+    z-index: 2;
+
+}
+
+.tactical-name {
+
+    max-width: 95px;
+
+    padding: 5px 8px;
+
+    background: #09170fee;
+
+    color: white;
+
+    border-radius: 5px;
+
+    font-size: 10px;
+
+    font-weight: bold;
+
+    white-space: nowrap;
+
+    overflow: hidden;
+
+    text-overflow: ellipsis;
+
+}
+
+.tactical-position {
+
+    font-size: 10px;
+
+    color: #c5f6d1;
+
+    font-weight: bold;
+
+}
+
+.tactical-slot.empty .tactical-avatar {
+
+    border: 2px dashed #b7e6c180;
+
+    background: #0b211680;
+
+    box-shadow: none;
+
+}
+
+.tactical-plus {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    height: 100%;
+
+    color: #c5f6d1;
+
+    font-size: 30px;
+
+}
+
+
+/* ========================================
+   TACTICAL SIDEBAR
+======================================== */
+
+.tactical-sidebar {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 15px;
+
+}
+
+.tactical-sidebar h3 {
+
+    margin-bottom: 20px;
+
+}
+
+.tactical-analysis-row {
+
+    margin: 15px 0;
+
+}
+
+.tactical-analysis-row > div:first-child {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    font-size: 12px;
+
+    margin-bottom: 8px;
+
+}
+
+.tactical-analysis-row strong {
+
+    color: #4ade80;
+
+}
+
+.tactical-analysis-track {
+
+    height: 9px;
+
+    background: #263b2d;
+
+    border-radius: 10px;
+
+    overflow: hidden;
+
+}
+
+.tactical-analysis-track > div {
+
+    height: 100%;
+
+    background: linear-gradient(
+        90deg,
+        #15803d,
+        #4ade80
+    );
+
+    border-radius: 10px;
+
+    animation: tacticalBarGrow 0.7s ease;
+
+}
+
+@keyframes tacticalBarGrow {
+
+    from {
+
+        max-width: 0;
+
+    }
+
+    to {
+
+        max-width: 100%;
+
+    }
+
+}
+
+.tactical-log {
+
+    background: #09170f;
+
+    border-left: 3px solid #4ade80;
+
+    padding: 12px;
+
+    color: #a6dcb6;
+
+    font-family: Consolas, monospace;
+
+    font-size: 11px;
+
+    line-height: 1.9;
+
+    max-height: 230px;
+
+    overflow-y: auto;
+
+}
+
+.tactical-lineup-row {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 10px;
+
+    padding: 10px 0;
+
+    border-bottom: 1px solid #294535;
+
+    font-size: 12px;
+
+}
+
+.tactical-lineup-row > span {
+
+    width: 35px;
+
+    color: #4ade80;
+
+    font-weight: bold;
+
+}
+
+.tactical-lineup-row button {
+
+    flex: 1;
+
+    text-align: left;
+
+    border: none;
+
+    background: transparent;
+
+    color: white;
+
+    cursor: pointer;
+
+    font-size: 12px;
+
+}
+
+.tactical-lineup-row button:hover {
+
+    color: #4ade80;
+
+}
+
+.tactical-lineup-row small {
+
+    color: #8ba497;
+
+}
+
+.tactical-lineup-row strong {
+
+    color: #4ade80;
+
+}
+
+
+/* ========================================
+   PLAYER SELECTION WINDOW
+======================================== */
+
+.tactical-picker-list {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 10px;
+
+    margin: 20px 0;
+
+}
+
+.tactical-picker-player {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 15px;
+
+    padding: 12px;
+
+    background: #172a20;
+
+    border: 1px solid #294535;
+
+    border-radius: 10px;
+
+    color: white;
+
+    cursor: pointer;
+
+    text-align: left;
+
+    transition: 0.2s;
+
+}
+
+.tactical-picker-player:hover {
+
+    border-color: #4ade80;
+
+    background: #203c2a;
+
+    transform: translateX(4px);
+
+}
+
+.tactical-picker-player img {
+
+    width: 50px;
+
+    height: 50px;
+
+    border-radius: 50%;
+
+    object-fit: cover;
+
+    object-position: top;
+
+}
+
+.tactical-picker-info {
+
+    flex: 1;
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 6px;
+
+}
+
+.tactical-picker-info small {
+
+    color: #8ba497;
+
+}
+
+.picker-rating {
+
+    color: #4ade80;
+
+    font-size: 25px;
+
+}
+
+
+/* ========================================
+   RESPONSIVE DESIGN
+======================================== */
+
+@media (max-width: 1100px) {
+
+    .tactical-layout {
+
+        grid-template-columns: 1fr;
+
+    }
+
+    .tactical-stats {
+
+        grid-template-columns: repeat(2, 1fr);
+
+    }
+
+}
+
+@media (max-width: 600px) {
+
+    .tactical-pitch {
+
+        height: 570px;
+
+    }
+
+    .tactical-avatar {
+
+        width: 43px;
+
+        height: 43px;
+
+    }
+
+    .tactical-slot {
+
+        width: 65px;
+
+    }
+
+    .tactical-name {
+
+        max-width: 65px;
+
+        font-size: 8px;
+
+    }
+
+    .tactical-stat h2 {
+
+        font-size: 23px;
+
+    }
+
+    .tactical-position {
+
+        font-size: 8px;
+
+    }
+
+}

@@ -1,0 +1,392 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>ScoutPro | Football Intelligence</title>
+    <link rel="stylesheet" href="css/analytics.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/squad.css">
+</head>
+
+<body>
+<link rel="stylesheet" href="css/database.css">
+    <link rel="stylesheet" href="css/presentation.css">
+    <link rel="stylesheet" href="css/multiHash.css">
+    <link rel="stylesheet" href="css/goat.css">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="logo">SP</div>
+            <div>
+                <h2>Scout<span>Pro.</span></h2>
+                <small>FOOTBALL INTELLIGENCE</small>
+            </div>
+        </div>
+
+        <p class="menu-title">WORKSPACE</p>
+
+        <nav class="navigation">
+
+            <button class="nav-btn active" data-page="dashboard">
+                <span>▦</span> Dashboard
+            </button>
+
+            <button class="nav-btn" data-page="players">
+                <span>♙</span> Player Database
+            </button>
+
+            <button class="nav-btn" data-page="ranking">
+                <span>≡</span> Player Ranking
+            </button>
+
+            <button class="nav-btn" data-page="comparison">
+                <span>◈</span> Player Comparison
+            </button>
+
+            <button class="nav-btn" data-page="transfer">
+                <span>⌕</span> Transfer Finder
+            </button>
+
+            <button class="nav-btn" data-page="squad">
+                <span>▧</span> Squad Builder
+            </button>
+
+            <button class="nav-btn" data-page="shortlist">
+                <span>☆</span> Shortlist
+            </button>
+
+            <p class="menu-title">ALGORITHM LAB</p>
+
+            <button class="nav-btn" data-page="sorting">
+                <span>▥</span> Sorting Arena
+            </button>
+
+            <button class="nav-btn" data-page="hashing">
+                <span>#</span> Hashing Lab
+            </button>
+
+        </nav>
+
+        <div class="sidebar-footer">
+            <div class="online-dot"></div>
+            CSC508 Data Structure
+            <small>ScoutPro v1.0</small>
+        </div>
+
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- HEADER -->
+        <header class="topbar">
+
+            <div>
+                <h1 id="pageTitle">Dashboard</h1>
+                <p>Football scouting & analytics platform</p>
+            </div>
+
+            <div class="header-right">
+                <div class="status">
+                    <span class="online-dot"></span>
+                    System Online
+                </div>
+
+                <div id="clock"></div>
+
+                <div class="avatar">SC</div>
+            </div>
+
+        </header>
+
+        <!-- DASHBOARD -->
+        <section id="dashboard" class="page active">
+
+            <!-- HERO SECTION -->
+            <div class="hero">
+
+                <div class="hero-content">
+
+                    <div class="eyebrow">
+                        NEXT GENERATION SCOUTING
+                    </div>
+
+                    <h2>
+                        Discover the<br>
+                        next <span>superstar.</span>
+                    </h2>
+
+                    <p>
+                        Discover talent, analyse performance
+                        and make smarter transfer decisions
+                        with the power of data structures.
+                    </p>
+
+                    <button class="primary-btn"
+                            onclick="showPage('players')">
+                        Explore Players →
+                    </button>
+
+                </div>
+
+                <!-- FOOTBALL PITCH VISUAL -->
+                <div class="pitch">
+
+                    <div class="pitch-line"></div>
+                    <div class="center-circle"></div>
+                    <div class="penalty left"></div>
+                    <div class="penalty right"></div>
+
+                    <div class="pitch-player"
+                         style="--x:12%; --y:50%; --d:0s"></div>
+
+                    <div class="pitch-player"
+                         style="--x:32%; --y:20%; --d:.2s"></div>
+
+                    <div class="pitch-player"
+                         style="--x:32%; --y:40%; --d:.4s"></div>
+
+                    <div class="pitch-player"
+                         style="--x:32%; --y:60%; --d:.6s"></div>
+
+                    <div class="pitch-player"
+                         style="--x:32%; --y:80%; --d:.8s"></div>
+
+                    <div class="pitch-player"
+                         style="--x:57%; --y:25%; --d:1s"></div>
+
+                    <div class="pitch-player"
+                         style="--x:57%; --y:50%; --d:1.2s"></div>
+
+                    <div class="pitch-player"
+                         style="--x:57%; --y:75%; --d:1.4s"></div>
+
+                    <div class="pitch-player"
+                         style="--x:82%; --y:20%; --d:1.6s"></div>
+
+                    <div class="pitch-player"
+                         style="--x:82%; --y:50%; --d:1.8s"></div>
+
+                    <div class="pitch-player"
+                         style="--x:82%; --y:80%; --d:2s"></div>
+
+                    <div class="scanner"></div>
+
+                </div>
+
+            </div>
+
+            <!-- STATISTICS -->
+            <div class="stats-grid">
+
+                <div class="stat-card">
+                    <div class="stat-icon">♙</div>
+                    <p>Total Players</p>
+                    <h2 id="totalPlayers">0</h2>
+                    <small>Registered in database</small>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon">★</div>
+                    <p>Average Rating</p>
+                    <h2 id="averageRating">0</h2>
+                    <small>Overall player performance</small>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon">€</div>
+                    <p>Total Market Value</p>
+                    <h2 id="marketValue">0</h2>
+                    <small>Combined player valuation</small>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon">⚽</div>
+                    <p>Total Goals</p>
+                    <h2 id="totalGoals">0</h2>
+                    <small>Across all registered players</small>
+                </div>
+
+            </div>
+
+            <!-- ANALYTICS -->
+            <div class="analytics-grid">
+
+                <div class="panel">
+
+                    <div class="panel-header">
+                        <div>
+                            <h3>Player Performance</h3>
+                            <p>Overall player ratings</p>
+                        </div>
+                        <span class="tag">ANALYTICS</span>
+                    </div>
+
+                    <div id="performanceChart"
+                         class="performance-chart">
+                    </div>
+
+                </div>
+
+                <div class="panel">
+
+                    <div class="panel-header">
+                        <div>
+                            <h3>Top Players</h3>
+                            <p>Performance leaderboard</p>
+                        </div>
+                        <span class="tag">TOP 5</span>
+                    </div>
+
+                    <div id="leaderboard"></div>
+
+                </div>
+
+            </div>
+
+            <!-- ALGORITHM CARDS -->
+            <h2 class="section-title">Data Structure Laboratory</h2>
+
+            <div class="lab-grid">
+
+                <div class="lab-card">
+
+                    <div class="lab-icon">▥</div>
+
+                    <h3>Sorting Arena</h3>
+
+                    <p>
+                        Watch players move into ranking order
+                        and compare sorting algorithms.
+                    </p>
+
+                    <div class="mini-bars">
+                        <i style="height:35%"></i>
+                        <i style="height:70%"></i>
+                        <i style="height:45%"></i>
+                        <i style="height:95%"></i>
+                        <i style="height:60%"></i>
+                        <i style="height:85%"></i>
+                    </div>
+
+                    <button class="secondary-btn"
+                            onclick="showPage('sorting')">
+                        Enter Sorting Arena →
+                    </button>
+
+                </div>
+
+                <div class="lab-card">
+
+                    <div class="lab-icon">#</div>
+
+                    <h3>Hashing Lab</h3>
+
+                    <p>
+                        Visualise hash functions, player
+                        insertion and collision handling.
+                    </p>
+
+                    <div class="mini-hash">
+                        <span>0</span>
+                        <span>1</span>
+                        <span class="filled">102</span>
+                        <span>3</span>
+                        <span class="filled">104</span>
+                        <span>5</span>
+                    </div>
+
+                    <button class="secondary-btn"
+                            onclick="showPage('hashing')">
+                        Enter Hashing Lab →
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- OTHER PAGES -->
+
+        <section id="players" class="page">
+            <div class="placeholder">
+                <h2>Player Database</h2>
+                <p>Player management module coming next.</p>
+            </div>
+        </section>
+
+        <section id="ranking" class="page">
+            <div class="placeholder">
+                <h2>Player Ranking</h2>
+                <p>Sorting and ranking module.</p>
+            </div>
+        </section>
+
+        <section id="comparison" class="page">
+            <div class="placeholder">
+                <h2>Player Comparison</h2>
+                <p>Interactive player comparison charts.</p>
+            </div>
+        </section>
+
+        <section id="transfer" class="page">
+            <div class="placeholder">
+                <h2>Transfer Finder</h2>
+                <p>Find players within your transfer budget.</p>
+            </div>
+        </section>
+
+        <section id="squad" class="page">
+            <div class="placeholder">
+                <h2>Squad Builder</h2>
+                <p>Build your dream starting eleven.</p>
+            </div>
+        </section>
+
+        <section id="shortlist" class="page">
+            <div class="placeholder">
+                <h2>Scouting Shortlist</h2>
+                <p>Save your favourite football players.</p>
+            </div>
+        </section>
+
+        <section id="sorting" class="page">
+            <div class="placeholder">
+                <h2>Sorting Arena</h2>
+                <p>Animated sorting algorithms.</p>
+            </div>
+        </section>
+
+        <section id="hashing" class="page">
+            <div class="placeholder">
+                <h2>Hashing Lab</h2>
+                <p>Interactive hash table visualisation.</p>
+            </div>
+        </section>
+
+        <footer class="main-footer">
+            ScoutPro © 2026 | CSC508 Data Structure Project
+        </footer>
+
+    </main>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.9/dist/chart.umd.min.js"></script>
+    <script src="js/players.js"></script>
+    <script src="js/hashing.js"></script>
+    <script src="js/sorting.js"></script>
+    <script src="js/app.js"></script>
+<script src="js/squad.js"></script>
+<script src="js/analytics.js"></script>
+<script src="js/presentation.js"></script>
+<script src="js/database.js"></script>
+<script src="js/multiHash.js"></script>
+<script src="js/goat.js"></script>
+</body>
+</html>

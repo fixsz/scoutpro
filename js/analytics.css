@@ -1,0 +1,11 @@
+function openMoneyvallReport(id) {
+
+    const results =player DatabaseHash.seaqrch(id);
+
+    if (!results .player) return;
+
+    showPage("player");
+
+    openScoutingReport(id); 
+    
+}

@@ -1,0 +1,304 @@
+
+/* =====================================
+   PRESENTATION LAUNCH BUTTON
+===================================== */
+
+.presentation-launch {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    z-index: 1000;
+    background: #4ade80;
+    color: #08130d;
+    border: none;
+    border-radius: 10px;
+    padding: 14px 22px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 5px 25px #00000050;
+    transition: 0.3s;
+}
+
+.presentation-launch:hover {
+    transform: translateY(-4px);
+    background: #86efac;
+}
+
+
+/* =====================================
+   PRESENTATION OVERLAY
+===================================== */
+
+.presentation-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: #090f0d;
+    z-index: 9999;
+    overflow-y: auto;
+    color: #f0f7f3;
+}
+
+.presentation-overlay.active {
+    display: block;
+}
+
+.presentation-window {
+    max-width: 1200px;
+    min-height: 100vh;
+    margin: auto;
+    padding: 30px;
+    display: flex;
+    flex-direction: column;
+}
+
+
+/* =====================================
+   HEADER
+===================================== */
+
+.presentation-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 20px;
+}
+
+.presentation-top h2 {
+    color: #4ade80;
+    font-size: 28px;
+    margin: 0;
+}
+
+.presentation-top p {
+    color: #8ba497;
+    margin: 5px 0;
+}
+
+.presentation-actions {
+    display: flex;
+    gap: 10px;
+}
+
+.presentation-actions button {
+    background: #17251d;
+    border: 1px solid #304638;
+    color: white;
+    padding: 10px 18px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+
+/* =====================================
+   PROGRESS BAR
+===================================== */
+
+.presentation-progress {
+    height: 6px;
+    background: #24382d;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+#presentationProgressBar {
+    height: 100%;
+    background: #4ade80;
+    transition: width 0.4s;
+}
+
+
+/* =====================================
+   MAIN SLIDE
+===================================== */
+
+#presentationContent {
+    flex: 1;
+    display: flex;
+    align-items: center;
+}
+
+.presentation-slide {
+    width: 100%;
+    padding: 40px 0;
+    animation: presentationFade 0.5s ease;
+}
+
+.presentation-category {
+    display: inline-block;
+    background: #173c27;
+    color: #4ade80;
+    padding: 8px 15px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.presentation-slide h1 {
+    font-size: clamp(32px, 5vw, 58px);
+    margin: 20px 0;
+    line-height: 1.2;
+}
+
+.presentation-description {
+    font-size: 20px;
+    color: #a4b9ad;
+    max-width: 900px;
+    line-height: 1.7;
+}
+
+
+/* =====================================
+   STATISTICS
+===================================== */
+
+.presentation-statistics {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    margin: 30px 0;
+}
+
+.presentation-statistics div {
+    background: #121e18;
+    border: 1px solid #24382d;
+    border-radius: 12px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+}
+
+.presentation-statistics strong {
+    color: #4ade80;
+    font-size: 36px;
+}
+
+.presentation-statistics span {
+    color: #8ba497;
+    margin-top: 5px;
+}
+
+
+/* =====================================
+   FEATURE POINTS
+===================================== */
+
+.presentation-points {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin-bottom: 30px;
+}
+
+.presentation-point {
+    background: #121e18;
+    border: 1px solid #24382d;
+    border-radius: 10px;
+    padding: 15px;
+    font-size: 17px;
+}
+
+.presentation-point span {
+    color: #4ade80;
+    margin-right: 12px;
+    font-weight: bold;
+}
+
+
+/* =====================================
+   LIVE DEMONSTRATION
+===================================== */
+
+.presentation-demo {
+    background: #4ade80;
+    color: #08130d;
+    border: none;
+    border-radius: 10px;
+    padding: 15px 25px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.presentation-demo:hover {
+    background: #86efac;
+}
+
+
+/* =====================================
+   FOOTER
+===================================== */
+
+.presentation-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid #24382d;
+    padding-top: 20px;
+}
+
+.presentation-footer button {
+    background: #173c27;
+    color: #4ade80;
+    border: 1px solid #31563e;
+    padding: 12px 22px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.presentation-footer button:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+}
+
+#presentationPageNumber {
+    color: #8ba497;
+}
+
+
+/* =====================================
+   ANIMATION
+===================================== */
+
+@keyframes presentationFade {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* =====================================
+   RESPONSIVE DESIGN
+===================================== */
+
+@media (max-width: 700px) {
+
+    .presentation-window {
+        padding: 20px;
+    }
+
+    .presentation-points {
+        grid-template-columns: 1fr;
+    }
+
+    .presentation-statistics {
+        grid-template-columns: 1fr;
+    }
+
+    .presentation-description {
+        font-size: 16px;
+    }
+
+    .presentation-top {
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+}
